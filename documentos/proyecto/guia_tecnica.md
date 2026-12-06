@@ -13,7 +13,7 @@ El proyecto usa Java 21, OpenJFX 21, JUnit 5 y Maven, sin librerías adicionales
 | Maven | Construcción | `javafx-maven-plugin`; se ejecuta con `mvn javafx:run` |
 | JUnit 5 | Pruebas | `junit-jupiter` y Surefire; `mvn test` |
 | Javadoc | Documentación | `maven-javadoc-plugin` con `<show>private</show>` |
-| Ejecutable para Windows | Entrega final | `maven-shade-plugin` genera un jar que incluye JavaFX para Windows y usa `Launcher` como clase principal |
+| Ejecutable para Windows | Entrega final | Perfil `windows` con `maven-shade-plugin`: `mvn -P windows package` genera `juego/reinos-del-saber.jar`, que incluye JavaFX para Windows y usa `Launcher` como clase principal |
 
 La interfaz se construye por código, sin FXML, y el proyecto no usa `module-info.java`. El proyecto se construye, se prueba y se ejecuta con comandos de Maven desde la terminal, y no depende de la configuración de ningún editor.
 
@@ -27,18 +27,23 @@ src/main/java/com/reinos/
                       SerieRetos, TamanoCiudad
   vista/              Launcher, JuegoApp, ConfiguracionView, PartidaController,
                       MapaView, PanelRetoView, PanelEstadoView,
-                      PantallaFinalView
+                      PantallaFinalView, Estilo
 src/main/resources/
   mapa.txt
   retos/preguntas.csv
+  estilos.css
 src/test/java/com/reinos/  Una clase de prueba por clase con lógica
+juego/                     jugar.bat y el jar que genera mvn -P windows package
+.run/                      Configuraciones de ejecución de IntelliJ IDEA
 ```
+
+`Estilo` reúne los colores y los nombres en pantalla de los valores del modelo, como `Números` o `Fácil`, y `estilos.css` define el aspecto de tarjetas, botones y textos. El jar de `juego/` no se sube a Git: cada quien lo genera con el comando.
 
 ### Configuración inicial
 
 La base del proyecto ya está creada: `pom.xml`, `Launcher` y `JuegoApp`. La configuración se probó con Java 21.0.13 y Maven 3.10.0.
 
-`mvn javafx:run` inicia el juego a través de `Launcher`, que no debe extender `Application`: como el proyecto no usa `module-info.java`, esa separación evita el error `JavaFX runtime components are missing`. `JuegoApp` es un punto de partida, y su contenido se reemplaza al construir las pantallas.
+`mvn javafx:run` inicia el juego a través de `Launcher`, que no debe extender `Application`: como el proyecto no usa `module-info.java`, esa separación evita el error `JavaFX runtime components are missing`. `JuegoApp` abre la ventana con la pantalla de configuración y cambia de pantalla como explica [Cómo armar las pantallas](#cómo-armar-las-pantallas).
 
 ## Modelo
 
@@ -219,7 +224,7 @@ El temporizador usa un `Timeline` que se reinicia con cada reto, y al llegar a c
 
 Los clics en el mapa solo se atienden en Sin casilla y Vista previa, y las opciones y las teclas 1 a 4, solo en Reto, porque `Partida` rechaza las llamadas fuera de estado. Además, el panel ignora las respuestas durante los primeros 300 ms de cada reto: como el siguiente aparece de inmediato, un doble clic o una tecla repetida lo contestaría sin querer.
 
-Cuando `PartidaController` encuentra el estado `TURNO_CPU`, agenda `ejecutarAccionCPU()` con un `PauseTransition` de 1.200 ms, con la casilla atacada resaltada en el mapa. `ejecutarAccionCPU()` devuelve esa casilla. Nunca se usa `Thread.sleep` en el hilo de JavaFX.
+Cuando `PartidaController` encuentra el estado `TURNO_CPU`, muestra el aviso y agenda `ejecutarAccionCPU()` con un `PauseTransition` de 600 ms. `ejecutarAccionCPU()` devuelve la casilla atacada, que queda resaltada en el mapa durante otros 1.200 ms antes de refrescar y, si la CPU sigue con acciones, agendar la siguiente. Nunca se usa `Thread.sleep` en el hilo de JavaFX.
 
 ### Cómo armar las pantallas
 
@@ -442,31 +447,31 @@ Como el video dura máximo 2 minutos, conviene escribir un guion antes de grabar
 
 Los pasos 3 a 5 concentran los riesgos altos, así que conviene hacerlos primero con una interfaz básica y dejar los detalles visuales para el final. El paso 8 se puede hacer apenas exista la pantalla de Configuración, y conviene probarlo pronto en un Windows real.
 
-Estado al 6 de diciembre de 2026:
+Estado al 6 de diciembre de 2026, después de construir la interfaz:
 
 | Parte | Estado |
 | --- | --- |
 | Modelo | Terminado: `mvn test` ejecuta 66 pruebas sin fallos y el Javadoc no reporta miembros sin comentario |
-| Interfaz | Sin empezar: `vista/` solo tiene `Launcher` y `JuegoApp` |
-| Preguntas | 36 de 180 filas, 4 por combinación de país y nivel |
-| Ejecutable para Windows | Sin configurar: el `pom.xml` aún no genera el jar con JavaFX |
-| Documento de la entrega | Borrador en `documentos/entregas/EntregaFinal_GrupoB01_Equipo14.docx`, con las partes pendientes marcadas `[PENDIENTE]` |
+| Interfaz | Terminada: las 3 pantallas y los 5 estados del panel funcionan, y una partida completa contra la CPU llega a la pantalla final |
+| Preguntas | 180 de 180 filas, 20 por combinación de país y nivel; falta que el equipo las revise jugando |
+| Ejecutable para Windows | Configurado: `mvn -P windows package` genera `juego/reinos-del-saber.jar`; falta probarlo en un Windows que solo tenga Java 21 |
+| Documento de la entrega | Borrador en `documentos/entregas/EntregaFinal_GrupoB01_Equipo14.docx`; quedan marcadas `[PENDIENTE]` la prueba en Windows, el video y los aportes del equipo al informe sobre IA |
 | Diagrama UML | Generado desde el código actual del modelo |
 | Notas del proyecto | `documentos/proyecto/problemas.md` y `documentos/proyecto/uso_ia.md` creados; cada integrante agrega sus entradas |
 
 La versión final está terminada cuando se pueda jugar una partida completa, de la configuración a la pantalla final, sin errores.
 
-- [ ] Se puede iniciar con 1, 2 o 3 humanos, y los puestos restantes son CPU.
-- [ ] El mapa muestra 81 casillas, sus países y la Defensa de las casillas atacables.
-- [ ] Solo se pueden atacar casillas enemigas de la frontera.
-- [ ] Elegir una casilla muestra una vista previa; la acción y el tiempo empiezan al pulsar Comenzar.
-- [ ] Las teclas 1 a 4 responden los retos.
-- [ ] Cada intento presenta un reto nuevo del país de la casilla y del nivel de quien responde.
-- [ ] Un acierto completa o avanza la serie; un fallo o tiempo agotado la termina.
-- [ ] El número de acciones cambia con aldea, pueblo y ciudad.
-- [ ] Conquistar una sede termina la partida y da la victoria al atacante.
-- [ ] La CPU juega sola y sin bloquear la ventana.
-- [ ] La partida termina al conquistar una sede y muestra el ganador.
+- [x] Se puede iniciar con 1, 2 o 3 humanos, y los puestos restantes son CPU.
+- [x] El mapa muestra 81 casillas, sus países y la Defensa de las casillas atacables.
+- [x] Solo se pueden atacar casillas enemigas de la frontera.
+- [x] Elegir una casilla muestra una vista previa; la acción y el tiempo empiezan al pulsar Comenzar.
+- [x] Las teclas 1 a 4 responden los retos.
+- [x] Cada intento presenta un reto nuevo del país de la casilla y del nivel de quien responde.
+- [x] Un acierto completa o avanza la serie; un fallo o tiempo agotado la termina.
+- [x] El número de acciones cambia con aldea, pueblo y ciudad.
+- [x] Conquistar una sede termina la partida y da la victoria al atacante.
+- [x] La CPU juega sola y sin bloquear la ventana.
+- [x] La partida termina al conquistar una sede y muestra el ganador.
 - [x] `mvn test` pasa y el modelo no importa JavaFX.
 - [x] El Javadoc cubre todos los miembros del modelo.
 

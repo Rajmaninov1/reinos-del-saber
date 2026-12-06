@@ -115,7 +115,16 @@ Cualquiera puede descargar el repositorio, pero para subir cambios hay que pedir
 
 Si tras estos pasos el código aparece en rojo, abre la ventana **Maven**, en la barra derecha, y pulsa el botón de recargar (**Reload All Maven Projects**).
 
-La carpeta `.idea/`, donde IntelliJ guarda su configuración, está excluida de Git, así que cada integrante hace estos pasos una sola vez en su equipo.
+La carpeta `.idea/`, donde IntelliJ guarda su configuración, está excluida de Git, así que cada integrante hace estos pasos una sola vez en su equipo. En cambio, la carpeta `.run/` sí está en Git: trae las configuraciones de ejecución del proyecto, que aparecen solas en la lista de la barra superior.
+
+| Configuración | Qué hace |
+| --- | --- |
+| **Jugar** | Abre el juego. Con el botón de depurar se detiene en los puntos de interrupción |
+| **Pruebas** | Ejecuta todas las pruebas y muestra el resultado de cada una |
+| **Javadoc** | Genera la documentación en `target/reports/apidocs/index.html` |
+| **Jar para Windows** | Genera `juego/reinos-del-saber.jar`, el ejecutable de la entrega |
+
+Si no aparecen, cierra y vuelve a abrir el proyecto: IntelliJ lee la carpeta `.run/` al abrirlo.
 
 ## Ejecutar el juego
 
@@ -125,18 +134,17 @@ Desde una terminal en la carpeta del proyecto:
 mvn javafx:run
 ```
 
-Desde IntelliJ IDEA, abre la ventana **Maven** y haz doble clic en **reinos-del-saber > Plugins > javafx > javafx:run**. Después de la primera vez, queda en la lista de ejecución de la barra superior y se repite con el botón ▶.
-
-Para depurar con puntos de interrupción, abre `src/main/java/com/reinos/vista/Launcher.java`, pulsa la flecha verde junto a `main` y elige **Debug**. Hay que iniciar desde `Launcher` y no desde `JuegoApp`, porque esta última produce el error `JavaFX runtime components are missing`.
+Desde IntelliJ IDEA, elige **Jugar** en la lista de la barra superior y pulsa ▶. Para depurar con puntos de interrupción, pulsa el botón del insecto en lugar de ▶. **Jugar** inicia desde `Launcher` y no desde `JuegoApp`, porque esta última produce el error `JavaFX runtime components are missing`.
 
 ## Otros comandos
 
 | Comando | En IntelliJ IDEA | Qué hace |
 | --- | --- | --- |
-| `mvn test` | Clic derecho en `src/test/java` > **Run 'All Tests'** | Ejecuta las pruebas |
+| `mvn test` | **Pruebas** en la barra superior | Ejecuta las pruebas |
 | `mvn compile` | **Build > Build Project** | Compila sin ejecutar |
-| `mvn javadoc:javadoc` | Ventana **Maven** > **Plugins > javadoc > javadoc:javadoc** | Genera la documentación en `target/reports/apidocs/index.html` |
+| `mvn javadoc:javadoc` | **Javadoc** en la barra superior | Genera la documentación en `target/reports/apidocs/index.html` |
 | `mvn clean` | Ventana **Maven** > **Lifecycle > clean** | Borra los archivos generados |
+| `mvn -P windows package` | **Jar para Windows** en la barra superior | Genera `juego/reinos-del-saber.jar`, que incluye JavaFX para Windows; con `juego/jugar.bat` se juega teniendo solo Java 21 |
 
 Para ejecutar una sola clase de prueba, ábrela y pulsa la flecha verde junto a su nombre.
 

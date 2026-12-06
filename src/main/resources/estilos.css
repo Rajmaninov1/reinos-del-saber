@@ -1,0 +1,145 @@
+/* Estilos de todas las pantallas de Reinos del Saber. */
+
+.root {
+    -fx-background-color: #0f2a44;
+    -fx-font-size: 15px;
+    -fx-text-fill: #13283f;
+}
+
+.titulo {
+    -fx-font-size: 34px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #ffc83d;
+}
+
+.ronda {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+}
+
+.tarjeta {
+    -fx-background-color: #f5f7fa;
+    -fx-background-radius: 14;
+    -fx-padding: 18;
+}
+
+.mapa {
+    -fx-background-color: #1d5a8a;
+    -fx-background-radius: 14;
+}
+
+.encabezado {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #13283f;
+}
+
+.enunciado {
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #13283f;
+}
+
+.secundario {
+    -fx-text-fill: #4a5a6a;
+}
+
+.etiqueta {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #13283f;
+    -fx-background-radius: 8;
+    -fx-padding: 3 9 3 9;
+}
+
+.aviso {
+    -fx-text-fill: #c0392b;
+    -fx-font-weight: bold;
+}
+
+.recuadro-oscuro {
+    -fx-background-color: #13283f;
+    -fx-background-radius: 10;
+    -fx-padding: 10 14 10 14;
+}
+
+.recuadro-oscuro .label {
+    -fx-text-fill: white;
+    -fx-font-size: 13px;
+}
+
+.opcion {
+    -fx-background-color: #13283f;
+    -fx-background-radius: 10;
+    -fx-text-fill: white;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-wrap-text: true;
+    -fx-text-alignment: center;
+    -fx-cursor: hand;
+}
+
+.opcion:hover {
+    -fx-background-color: #24456a;
+}
+
+.opcion-correcta {
+    -fx-background-color: #2e8b4f;
+}
+
+.opcion-elegida {
+    -fx-background-color: #c0392b;
+}
+
+.opcion-apagada {
+    -fx-background-color: #d9dee4;
+    -fx-text-fill: #4a5a6a;
+}
+
+.boton-principal {
+    -fx-background-color: #ffc83d;
+    -fx-background-radius: 10;
+    -fx-text-fill: #13283f;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+
+.boton-principal:hover {
+    -fx-background-color: #ffd666;
+}
+
+.boton-principal:disabled {
+    -fx-opacity: 0.45;
+}
+
+.boton-secundario {
+    -fx-background-color: white;
+    -fx-border-color: #13283f;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-text-fill: #13283f;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+
+.barra-tiempo > .bar {
+    -fx-background-color: #13283f;
+    -fx-background-insets: 0;
+    -fx-background-radius: 6;
+}
+
+.barra-tiempo-final > .bar {
+    -fx-background-color: #c0392b;
+}
+
+.barra-tiempo > .track {
+    -fx-background-color: #d9dee4;
+    -fx-background-radius: 6;
+}
+
+.combo-box, .text-field {
+    -fx-font-size: 16px;
+}

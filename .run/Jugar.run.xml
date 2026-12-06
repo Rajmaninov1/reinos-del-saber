@@ -1,0 +1,9 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="Jugar" type="Application" factoryName="Application">
+    <option name="MAIN_CLASS_NAME" value="com.reinos.vista.Launcher" />
+    <module name="reinos-del-saber" />
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>
