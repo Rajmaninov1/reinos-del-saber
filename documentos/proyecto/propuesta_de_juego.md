@@ -95,8 +95,8 @@ La partida termina en el momento en que un jugador conquista una sede rival, y e
 
 El diseño previsto de la pantalla de partida muestra el mapa de 81 casillas, resalta con borde blanco las casillas enemigas que se pueden atacar y presenta la pregunta activa. El número de cada casilla resaltada indica cuántos aciertos seguidos se necesitan para conquistarla.
 
-![Pantalla de partida con el mapa de 81 casillas y una pregunta activa](<../imagenes/Pantalla de partida@1x.png>)
+![Pantalla de partida con el mapa de 81 casillas y una pregunta activa](imagenes/pantalla_de_partida.png)
 
 El panel de la derecha cambia según lo que esté pasando en el turno.
 
-![Cinco estados del panel de la derecha: sin casilla elegida, vista previa del ataque, últimos segundos para responder, después de fallar y turno de la CPU](<../imagenes/Estados del panel lateral@1x.png>)
+![Cinco estados del panel de la derecha: sin casilla elegida, vista previa del ataque, últimos segundos para responder, después de fallar y turno de la CPU](imagenes/estados_del_panel_lateral.png)

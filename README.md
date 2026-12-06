@@ -4,9 +4,13 @@ Juego educativo de estrategia por turnos para 3 participantes, desarrollado en J
 
 ## Documentación
 
-- [Propuesta de juego](<docs/Reinos del Saber propuesta de juego.md>): presentación, alcance y reglas.
-- [Guía técnica del equipo](<docs/Reinos del Saber guía técnica del equipo.md>): diseño, pruebas, riesgos y plan.
-- [Enunciado del proyecto](<docs/vv2a5mfvXuI28r8c_I03kWeF0-TgDYwjZ-juego-20-arcade-20-desarrollado-20-en-20-java-20-utilizando-20-la-20-plataforma-20-java-fx.pdf>): entregas exigidas por el módulo.
+La carpeta `documentos/` agrupa los archivos según su origen:
+
+| Carpeta | Contenido |
+| --- | --- |
+| `documentos/curso/` | Lo que entrega el módulo: [instrucciones generales](documentos/curso/instrucciones_generales_de_las_entregas.pdf), indicaciones del tutor para cada entrega en `indicaciones_del_tutor/` y lecturas de los escenarios en `lecturas/` |
+| `documentos/proyecto/` | Lo que escribe el equipo: [propuesta de juego](documentos/proyecto/propuesta_de_juego.md), [guía técnica](documentos/proyecto/guia_tecnica.md), [problemas](documentos/proyecto/problemas.md), [uso de IA](documentos/proyecto/uso_ia.md), diagramas e imágenes |
+| `documentos/entregas/` | Documentos enviados al tutor en cada entrega |
 
 ## Requisitos
 

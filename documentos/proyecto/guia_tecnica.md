@@ -1,6 +1,6 @@
 # Reinos del Saber: guía técnica del equipo
 
-Esta guía define cómo se implementa el juego y en qué orden se construye. Las primeras secciones describen el diseño, y [Plan de implementación](#plan-de-implementación) reparte ese trabajo entre las entregas del módulo. La presentación, el alcance y las reglas están en Reinos del Saber: propuesta de juego.
+Esta guía define cómo se implementa el juego y en qué orden se construye. Las primeras secciones describen el diseño, y [Plan de implementación](#plan-de-implementación) reparte ese trabajo entre las entregas del módulo. La presentación, el alcance y las reglas están en la [propuesta de juego](propuesta_de_juego.md).
 
 ## Stack y estructura
 
@@ -13,6 +13,7 @@ El proyecto usa Java 21, OpenJFX 21, JUnit 5 y Maven, sin librerías adicionales
 | Maven | Construcción | `javafx-maven-plugin`; se ejecuta con `mvn javafx:run` |
 | JUnit 5 | Pruebas | `junit-jupiter` y Surefire; `mvn test` |
 | Javadoc | Documentación | `maven-javadoc-plugin` con `<show>private</show>` |
+| Ejecutable para Windows | Entrega final | `maven-shade-plugin` genera un jar que incluye JavaFX para Windows y usa `Launcher` como clase principal |
 
 La interfaz se construye por código, sin FXML, y el proyecto no usa `module-info.java`. El proyecto se construye, se prueba y se ejecuta con comandos de Maven desde la terminal, y no depende de la configuración de ningún editor.
 
@@ -243,7 +244,7 @@ public class JuegoApp extends Application {
 }
 ```
 
-`PartidaController` arma la pantalla de partida con un `BorderPane`, siguiendo el [diseño de la pantalla](<../imagenes/Pantalla de partida@1x.png>):
+`PartidaController` arma la pantalla de partida con un `BorderPane`, siguiendo el [diseño de la pantalla](imagenes/pantalla_de_partida.png):
 
 | Zona | Contenedor | Contenido |
 | --- | --- | --- |
@@ -303,6 +304,44 @@ La entrega 2 exige el modelo con pruebas JUnit y Javadoc, así que cada clase co
 | `Partida` | Atacar rechaza casillas propias o sin frontera con el país del jugador |
 | `Partida` | Una partida completa con respuestas simuladas llega de `iniciar()` a `FINALIZADA` |
 
+### Diagrama UML
+
+El diagrama de clases del modelo se escribe como texto en `documentos/proyecto/diagramas/modelo.puml` y PlantUML lo convierte en `documentos/proyecto/diagramas/modelo.png`. Como es texto, se actualiza editando el archivo y no hay que volver a acomodar cajas a mano. Así se creó:
+
+1. **Descargar PlantUML.** Basta con el jar de [PlantUML](https://github.com/plantuml/plantuml/releases), por ejemplo `plantuml-1.2025.4.jar`, que se ejecuta con el mismo Java 21 del proyecto. No necesita Graphviz, porque el archivo usa `!pragma layout smetana`, el motor de diagramas que trae el propio jar. El jar no se sube al repositorio.
+2. **Listar los miembros de cada clase.** Se recorrieron los 20 tipos de `src/main/java/com/reinos/modelo/` y se anotaron sus atributos y sus métodos con lógica, con su visibilidad y sus tipos. Se omitieron los constructores, los getters simples y los métodos privados auxiliares, para que el diagrama se pueda leer.
+3. **Escribir las clases.** Cada paquete del modelo es un `package` y cada tipo se declara con la notación UML del curso:
+
+   | En Java | En `modelo.puml` | Cómo se ve |
+   | --- | --- | --- |
+   | `public`, `private`, sin modificador | `+`, `-`, `~` | +, − y ~ antes del miembro |
+   | `static` | `{static}` | Subrayado |
+   | Clase o método `abstract` | `abstract class`, `{abstract}` | Cursiva |
+   | `record`, `enum`, `interface` | `<<record>>`, `<<enum>>`, `<<interface>>` | Estereotipo sobre el nombre |
+
+4. **Dibujar las relaciones.** Las referencias entre clases del modelo se dibujan como flechas con su multiplicidad. En `Partida`, que tiene muchas, solo aparecen como flechas para no repetirlas como atributos.
+
+   | Relación | En `modelo.puml` | Ejemplo |
+   | --- | --- | --- |
+   | Herencia | `<\|--` | `Jugador <\|-- JugadorHumano` |
+   | Implementación de interfaz | `<\|..` | `EstrategiaCPU <\|.. EstrategiaAvance` |
+   | Composición | `*--` | `Mapa "1" *-- "81" Casilla` |
+   | Agregación | `o--` | `BancoRetos "1" o-- "*" Reto` |
+   | Asociación | `-->` | `JugadorCPU --> "1" DificultadCPU` |
+   | Dependencia | `..>` | `CargadorMapa ..> Mapa : <<crea>>` |
+
+5. **Generar la imagen.** Desde la raíz del proyecto:
+
+   ```
+   java -jar plantuml.jar -tpng -Sdpi=150 documentos/proyecto/diagramas/modelo.puml
+   ```
+
+   El comando crea `documentos/proyecto/diagramas/modelo.png` junto al archivo fuente.
+6. **Revisar la imagen.** Se comprueba que ninguna etiqueta quede encima de otra y que cada clase coincida con el código. En la primera versión, las multiplicidades de `jugadores` y `ganador` se superponían sobre `Jugador`, así que `ganador` pasó a ser un atributo de `Partida` con multiplicidad `[0..1]`.
+7. **Insertarla en el documento de la entrega.** La imagen va en una página horizontal, con el título “Figura 1”, su nombre en cursiva y una nota que indica que se generó con PlantUML a partir del código.
+
+Si el modelo cambia, se edita `modelo.puml`, se repiten los pasos 5 y 6, y se reemplaza la imagen en el documento.
+
 ## Riesgos de implementación
 
 El mayor riesgo está en coordinar la partida con la interfaz, por lo que la máquina de estados de `Partida` debe estar terminada y probada con JUnit antes de conectar JavaFX.
@@ -317,7 +356,7 @@ El mayor riesgo está en coordinar la partida con la interfaz, por lo que la má
 | Actualizar la vista | Media | Cada conquista cambia color, frontera, tamaño, acciones y crecimiento | Un solo método `refrescar()` redibuja desde el estado del modelo |
 | Contenido de las preguntas | Media | Una opción incorrecta también puede ser válida, o una pregunta puede quedar en el nivel equivocado | Aplicar las reglas de nivel; `BancoRetos` valida el formato |
 
-El contenido de las 180 filas, el Javadoc de cada miembro, los diagramas y la presentación son poco complejos, pero requieren tiempo. Conviene avanzarlos desde el inicio.
+El contenido de las 180 filas, el Javadoc de cada miembro, el diagrama UML, el informe sobre IA y el video son poco complejos, pero requieren tiempo. Conviene avanzarlos desde el inicio.
 
 ## Plan de implementación
 
@@ -327,21 +366,22 @@ El plan sigue las 3 entregas del enunciado. Cada una indica qué se exige, qué 
 | --- | --- | --- | --- |
 | 1 | 3 | Propuesta en PDF | Cerrar la propuesta y preparar el entorno |
 | 2 | 5 | Código del modelo, pruebas JUnit y Javadoc | Construir toda la lógica del juego, sin interfaz |
-| 3 y sustentación | 7 y 8 | Código completo, diagramas de clases y presentación | Construir la interfaz y preparar la sustentación |
+| 3 y sustentación | 7 y 8 | Código completo, instrucciones para Windows, diagrama UML del modelo, informe sobre IA y video | Construir la interfaz y el ejecutable, y preparar el informe y el video |
 
 Durante todo el proyecto:
 
 - Cada clase del modelo se escribe junto con su prueba y su Javadoc, no al final.
 - `mvn test` debe pasar antes de compartir cambios con el grupo.
-- Los problemas importantes y su solución se anotan en `docs/problemas.md`, porque la presentación final debe explicarlos.
+- Los problemas importantes y su solución se anotan en `documentos/proyecto/problemas.md`, porque el video final explica la implementación.
+- El uso de herramientas de IA se anota en `documentos/proyecto/uso_ia.md` a medida que ocurre: qué herramienta, para qué, qué inconvenientes hubo y qué resultado dio. La entrega final incluye un informe sobre IA que se arma con esas notas.
 
 ### Entrega 1: propuesta (semana 3)
 
 El enunciado pide un PDF con el nombre y el porqué de su elección, la descripción detallada, el tipo de juego, el número de jugadores, las reglas e imágenes. El tutor decide si el juego es viable.
 
-- [ ] Exportar la propuesta a PDF y comprobar que incluya las 2 imágenes.
-- [ ] Enviar el PDF al tutor.
-- [ ] Instalar Git, el JDK 21, Maven e IntelliJ IDEA en cada equipo, siguiendo el README, y comprobar que `mvn javafx:run` abra la ventana.
+- [x] Exportar la propuesta a PDF y comprobar que incluya las 2 imágenes.
+- [x] Enviar el PDF al tutor.
+- [x] Instalar Git, el JDK 21, Maven e IntelliJ IDEA en cada equipo, siguiendo el README, y comprobar que `mvn javafx:run` abra la ventana.
 
 **Se cierra cuando** el PDF esté enviado y las observaciones del tutor estén incorporadas en la propuesta y en esta guía. Mientras llega su respuesta, se puede avanzar con el mapa y los retos.
 
@@ -365,13 +405,29 @@ Antes de subir la entrega:
 - [x] Cada clase, atributo, constante de enumeración y método del modelo tiene su comentario `/** ... */`, incluidos los privados.
 - [x] `mvn test` pasa y ninguna clase de `modelo` importa JavaFX.
 - [x] `mvn javadoc:javadoc` genera la documentación en `target/reports/apidocs/`.
-- [ ] El archivo subido incluye `pom.xml`, `src/main/java/com/reinos/modelo/`, `src/main/resources/`, `src/test/` y la carpeta del Javadoc.
+- [x] El archivo subido incluye `pom.xml`, `src/main/java/com/reinos/modelo/`, `src/main/resources/`, `src/test/` y la carpeta del Javadoc.
+- [x] El ZIP incluye el archivo de presentación con los nombres y apellidos de los integrantes y la explicación de cómo ejecutar las pruebas y generar el Javadoc. Sin ese archivo, la entrega no se acepta.
 
 **Se cierra cuando** se pueda jugar una partida completa desde las pruebas, sin abrir la interfaz.
 
 ### Entrega 3 y sustentación (semanas 7 y 8)
 
-El enunciado pide el código completo del modelo y de la interfaz, sus diagramas de clases y una presentación con el juego, los detalles de implementación a alto nivel, las tecnologías usadas, cómo se usaron, los problemas encontrados y cómo se resolvieron.
+El tutor pide un ZIP con estos elementos. Sus indicaciones reemplazan a las del documento general, que pedía diagramas de clases sin precisar cuáles y una presentación en lugar del video. El diagrama de la interfaz ya no es obligatorio.
+
+| Elemento | Puntos | Contenido |
+| --- | --- | --- |
+| Archivo de presentación | Multiplica por 1 o 0 | Nombres y apellidos de los integrantes; sin él, la entrega no se acepta |
+| Código fuente | 25 | Modelo e interfaz completos, con `pom.xml`, recursos y pruebas |
+| Instrucciones de uso | 25 | Cómo instalar y jugar en Windows teniendo solo Java, sin Maven ni Git |
+| Diagrama de clases UML | 50 | Diagrama de diseño del modelo, con la notación UML del curso (escenario 4). Se genera con PlantUML desde `documentos/proyecto/diagramas/modelo.puml`, como explica [Diagrama UML](#diagrama-uml) |
+| Informe sobre IA | 50 | Qué herramientas de IA se usaron y cómo, qué inconvenientes hubo y qué resultados dieron |
+| Video de sustentación | 50 | Máximo 2 minutos: instalación, uso del juego e implementación en Java, con las tecnologías usadas |
+
+El ZIP se llama `EntregaFinal_GrupoXX_EquipoYY.zip`, con el grupo y el equipo reales, y lo sube una sola persona designada en Tareas. Lo que se suba al foro o de forma individual no cuenta.
+
+Las instrucciones de uso no pueden depender de `mvn javafx:run`, porque quien juega solo tiene Java. Por eso la entrega incluye un jar ejecutable que ya trae JavaFX para Windows, junto con un `jugar.bat` que lo inicia con `java -jar`. Las instrucciones indican que se necesita Java 21 o superior.
+
+Como el video dura máximo 2 minutos, conviene escribir un guion antes de grabar: unos 30 segundos de instalación, 45 de partida y 45 de implementación y tecnologías (Java 21, JavaFX, Maven, JUnit y Javadoc).
 
 | Orden | Trabajo | Clases | Depende de | Listo cuando |
 | --- | --- | --- | --- | --- |
@@ -382,8 +438,21 @@ El enunciado pide el código completo del modelo y de la interfaz, sus diagramas
 | 5 | Turno de la CPU | `PartidaController` | Paso 4 | La CPU juega sus acciones con pausas y sin bloquear la ventana |
 | 6 | Final | `PantallaFinalView` | Paso 5 | Se muestra el ganador y se puede volver a Configuración |
 | 7 | Ajustes y preguntas | `preguntas.csv` y toda la aplicación | Paso 6 | Se cumplen los criterios de aceptación y el banco tiene las 180 filas |
+| 8 | Ejecutable para Windows | `pom.xml`, `jugar.bat` | Paso 1 | En un Windows con solo Java 21, `jugar.bat` abre el juego |
 
-Los pasos 3 a 5 concentran los riesgos altos, así que conviene hacerlos primero con una interfaz básica y dejar los detalles visuales para el final.
+Los pasos 3 a 5 concentran los riesgos altos, así que conviene hacerlos primero con una interfaz básica y dejar los detalles visuales para el final. El paso 8 se puede hacer apenas exista la pantalla de Configuración, y conviene probarlo pronto en un Windows real.
+
+Estado al 6 de diciembre de 2026:
+
+| Parte | Estado |
+| --- | --- |
+| Modelo | Terminado: `mvn test` ejecuta 66 pruebas sin fallos y el Javadoc no reporta miembros sin comentario |
+| Interfaz | Sin empezar: `vista/` solo tiene `Launcher` y `JuegoApp` |
+| Preguntas | 36 de 180 filas, 4 por combinación de país y nivel |
+| Ejecutable para Windows | Sin configurar: el `pom.xml` aún no genera el jar con JavaFX |
+| Documento de la entrega | Borrador en `documentos/entregas/EntregaFinal_GrupoB01_Equipo14.docx`, con las partes pendientes marcadas `[PENDIENTE]` |
+| Diagrama UML | Generado desde el código actual del modelo |
+| Notas del proyecto | `documentos/proyecto/problemas.md` y `documentos/proyecto/uso_ia.md` creados; cada integrante agrega sus entradas |
 
 La versión final está terminada cuando se pueda jugar una partida completa, de la configuración a la pantalla final, sin errores.
 
@@ -398,15 +467,16 @@ La versión final está terminada cuando se pueda jugar una partida completa, de
 - [ ] Conquistar una sede termina la partida y da la victoria al atacante.
 - [ ] La CPU juega sola y sin bloquear la ventana.
 - [ ] La partida termina al conquistar una sede y muestra el ganador.
-- [ ] `mvn test` pasa y el modelo no importa JavaFX.
-- [ ] El Javadoc cubre todos los miembros del modelo.
+- [x] `mvn test` pasa y el modelo no importa JavaFX.
+- [x] El Javadoc cubre todos los miembros del modelo.
 
 Antes de subir la entrega:
 
-- [ ] Los diagramas de clases del modelo y de la interfaz coinciden con el código final.
-- [ ] La presentación cubre el juego, la implementación a alto nivel, las tecnologías, cómo se usaron y los problemas de `docs/problemas.md`.
-- [ ] Alguien que no haya configurado el proyecto lo instala y ejecuta siguiendo solo el README.
-- [ ] El archivo subido incluye el código completo, `pom.xml`, los recursos, las pruebas y los diagramas.
-- [ ] El grupo ensayó la sustentación con una partida en vivo.
+- [x] El archivo de presentación tiene los nombres y apellidos de todos los integrantes.
+- [ ] En un Windows que solo tenga Java 21, alguien instala e inicia el juego siguiendo solo las instrucciones de uso.
+- [x] El diagrama de clases UML del modelo coincide con el código actual. Si el modelo cambia, se regenera como indica [Diagrama UML](#diagrama-uml).
+- [ ] El informe sobre IA responde qué herramientas se usaron y cómo, qué inconvenientes hubo y qué resultados dieron.
+- [ ] El video dura 2 minutos o menos y muestra la instalación, el uso del juego, la implementación y las tecnologías.
+- [ ] El ZIP se llama `EntregaFinal_GrupoXX_EquipoYY.zip` e incluye el archivo de presentación, el código completo con `pom.xml`, recursos y pruebas, el jar con `jugar.bat`, las instrucciones de uso, el diagrama, el informe y el video.
 
-**Se cierra cuando** todo esté subido a la plataforma y la sustentación esté presentada.
+**Se cierra cuando** la persona designada suba el ZIP en Tareas.

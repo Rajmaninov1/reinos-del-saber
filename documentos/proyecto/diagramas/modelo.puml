@@ -1,0 +1,205 @@
+@startuml modelo
+' Diagrama de clases de diseño del modelo de Reinos del Saber.
+' Generar la imagen: java -jar plantuml.jar -tpng documentos/proyecto/diagramas/modelo.puml
+!pragma layout smetana
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam nodesep 30
+skinparam ranksep 45
+hide empty members
+hide circle
+
+package "modelo.mapa" {
+  class Coordenada <<record>> {
+    - q : int
+    - r : int
+    + vecinos() : List<Coordenada>
+    + {static} desdeFilaColumna(fila : int, columna : int) : Coordenada
+  }
+  enum Pais <<enum>> {
+    NUMEROS
+    IDIOMAS
+    PALABRAS
+  }
+  enum Terreno <<enum>> {
+    TIERRA(1)
+    AGUA(2)
+    - defensaBase : int
+    + getDefensaBase() : int
+  }
+  class Casilla {
+    + {static} DEFENSA_SEDE : int = 4
+    - coordenada : Coordenada
+    - pais : Pais
+    - terreno : Terreno
+    - esSede : boolean
+    + conquistar(nuevoPais : Pais) : void
+    + getDefensa() : int
+    + esSede() : boolean
+  }
+  class Mapa {
+    - casillas : Map<Coordenada, Casilla>
+    + getCasilla(c : Coordenada) : Casilla
+    + getCasillas() : Collection<Casilla>
+    + adyacentes(c : Coordenada) : List<Casilla>
+    + casillasDePais(pais : Pais) : List<Casilla>
+    + getSede(pais : Pais) : Casilla
+    + esFrontera(c : Coordenada, pais : Pais) : boolean
+    + distancia(desde : Coordenada, hasta : Coordenada) : int
+  }
+  class CargadorMapa <<utilidad>> {
+    + {static} cargar(entrada : InputStream) : Mapa
+  }
+}
+
+package "modelo.retos" {
+  enum Nivel <<enum>> {
+    FACIL(30)
+    MEDIO(20)
+    DIFICIL(15)
+    - segundos : int
+    + getSegundos() : int
+  }
+  class Reto <<record>> {
+    - pais : Pais
+    - nivel : Nivel
+    - enunciado : String
+    - opciones : List<String>
+    - indiceCorrecto : int
+    + esCorrecta(indice : int) : boolean
+    + getRespuestaCorrecta() : String
+    + barajado(random : RandomGenerator) : Reto
+  }
+  class BancoRetos {
+    - retos : List<Reto>
+    - ultimo : Reto
+    - random : RandomGenerator
+    + cargar(entrada : InputStream) : void
+    + agregar(reto : Reto) : void
+    + obtener(pais : Pais, nivel : Nivel) : Reto
+  }
+}
+
+package "modelo.jugador" {
+  abstract class Jugador {
+    - nombre : String
+    - pais : Pais
+    - sede : Casilla
+    + asignarPais(pais : Pais, sede : Casilla) : void
+    + {abstract} esHumano() : boolean
+  }
+  class JugadorHumano {
+    - nivel : Nivel
+    + getNivel() : Nivel
+    + esHumano() : boolean
+  }
+  class JugadorCPU {
+    - dificultad : DificultadCPU
+    - estrategia : EstrategiaCPU
+    + simularRespuesta(random : RandomGenerator) : boolean
+    + elegirCasilla(partida : Partida) : Casilla
+    + esHumano() : boolean
+  }
+  enum DificultadCPU <<enum>> {
+    FACIL(0.5)
+    MEDIA(0.7)
+    DIFICIL(0.9)
+    - probabilidadAcierto : double
+    + getProbabilidadAcierto() : double
+  }
+  interface EstrategiaCPU <<interface>> {
+    + elegirCasilla(partida : Partida, jugador : Jugador) : Casilla
+  }
+  class EstrategiaAvance {
+    + elegirCasilla(partida : Partida, jugador : Jugador) : Casilla
+  }
+}
+
+package "modelo.partida" {
+  class ConfiguracionPartida {
+    + {static} PARTICIPANTES : int = 3
+    - nombres : List<String>
+    - niveles : List<Nivel>
+    - dificultadCPU : DificultadCPU
+    + agregarHumano(nombre : String, nivel : Nivel) : void
+    + setDificultadCPU(d : DificultadCPU) : void
+    + validar() : void
+    + esValida() : boolean
+    + crearJugadores() : List<Jugador>
+  }
+  class Partida {
+    - ronda : int
+    - turno : int
+    - accionesRestantes : int
+    - random : RandomGenerator
+    - ganador : Jugador [0..1]
+    + iniciar() : void
+    + atacar(casilla : Casilla) : void
+    + responder(indice : int) : boolean
+    + tiempoAgotado() : void
+    + ejecutarAccionCPU() : Casilla
+    + casillasAtacables() : List<Casilla>
+    + casillasAtacablesPor(j : Jugador) : List<Casilla>
+    + casillasDe(j : Jugador) : List<Casilla>
+    + getRetoActual() : Reto
+    + getGanador() : Jugador
+  }
+  enum EstadoPartida <<enum>> {
+    ELIGIENDO_CASILLA
+    RESPONDIENDO_RETO
+    TURNO_CPU
+    FINALIZADA
+  }
+  class SerieRetos {
+    - requeridos : int
+    - aciertos : int
+    ~ registrarAcierto() : void
+    ~ setRetoActual(reto : Reto) : void
+    + estaCompleta() : boolean
+  }
+  enum TamanoCiudad <<enum>> {
+    ALDEA(2, 0)
+    PUEBLO(3, 28)
+    CIUDAD(4, 38)
+    - acciones : int
+    - casillasMinimas : int
+    + {static} desde(casillas : int) : TamanoCiudad
+  }
+}
+
+' Relaciones del mapa
+Mapa "1" *-- "81" Casilla
+Casilla --> "1" Coordenada
+Casilla --> "1" Pais
+Casilla --> "1" Terreno
+CargadorMapa ..> Mapa : <<crea>>
+
+' Relaciones de los retos
+BancoRetos "1" o-- "*" Reto
+Reto --> "1" Pais
+Reto --> "1" Nivel
+
+' Relaciones de los jugadores
+Jugador <|-- JugadorHumano
+Jugador <|-- JugadorCPU
+EstrategiaCPU <|.. EstrategiaAvance
+Jugador --> "1" Pais
+Jugador --> "0..1" Casilla : sede
+JugadorHumano --> "1" Nivel
+JugadorCPU --> "1" DificultadCPU
+JugadorCPU --> "1" EstrategiaCPU
+
+' Relaciones de la partida
+ConfiguracionPartida ..> Jugador : <<crea>>
+Partida --> "1" Mapa
+Partida --> "1" BancoRetos
+Partida --> "3" Jugador : jugadores
+Partida --> "0..1" EstadoPartida : estado
+Partida --> "0..1" SerieRetos : serie
+Partida ..> TamanoCiudad : <<usa>>
+SerieRetos --> "1" Casilla
+SerieRetos --> "0..1" Reto : retoActual
+@enduml
