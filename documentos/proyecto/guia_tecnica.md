@@ -453,7 +453,7 @@ Estado al 6 de diciembre de 2026, después de construir la interfaz:
 | --- | --- |
 | Modelo | Terminado: `mvn test` ejecuta 66 pruebas sin fallos y el Javadoc no reporta miembros sin comentario |
 | Interfaz | Terminada: las 3 pantallas y los 5 estados del panel funcionan, y una partida completa contra la CPU llega a la pantalla final |
-| Preguntas | 180 de 180 filas, 20 por combinación de país y nivel; falta que el equipo las revise jugando |
+| Preguntas | 270 filas, 30 por combinación de país y nivel (el mínimo es 180); falta que el equipo las revise jugando |
 | Ejecutable para Windows | Configurado: `mvn -P windows package` genera `juego/reinos-del-saber.jar`; falta probarlo en un Windows que solo tenga Java 21 |
 | Documento de la entrega | Borrador en `documentos/entregas/EntregaFinal_GrupoB01_Equipo14.docx`; quedan marcadas `[PENDIENTE]` la prueba en Windows, el video y los aportes del equipo al informe sobre IA |
 | Diagrama UML | Generado desde el código actual del modelo |

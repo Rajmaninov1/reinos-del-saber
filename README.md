@@ -136,6 +136,29 @@ mvn javafx:run
 
 Desde IntelliJ IDEA, elige **Jugar** en la lista de la barra superior y pulsa ▶. Para depurar con puntos de interrupción, pulsa el botón del insecto en lugar de ▶. **Jugar** inicia desde `Launcher` y no desde `JuegoApp`, porque esta última produce el error `JavaFX runtime components are missing`.
 
+### Jugar en Windows con solo Java
+
+Quien solo quiere jugar en Windows no necesita Git ni Maven, solo Java 21 o superior:
+
+1. Genera el jar con `mvn -P windows package`, o con **Jar para Windows** en IntelliJ IDEA. Queda en `juego/reinos-del-saber.jar`, que incluye JavaFX para Windows. Git no guarda el jar, así que cada quien lo genera o lo recibe del equipo.
+2. Copia la carpeta `juego/` completa, con `reinos-del-saber.jar` y `jugar.bat`, al computador donde se va a jugar.
+3. Haz doble clic en `jugar.bat`. Si el juego no abre, la ventana muestra un aviso; revisa con `java -version` que Java sea la versión 21 o superior.
+
+## Configurar una partida
+
+Al abrir el juego aparece la pantalla **Nueva partida**. Siempre juegan 3 participantes, y los puestos que no ocupan personas los juega la CPU.
+
+| Opción | Valores | Qué cambia |
+| --- | --- | --- |
+| Personas que juegan | 1, 2 o 3 | Cuántos puestos usan personas; el resto los juegan `CPU 1` y `CPU 2` |
+| Nombre de cada persona | Texto | Es obligatorio y no se puede repetir. `CPU 1` y `CPU 2` están reservados |
+| Nivel de cada persona | Fácil, Medio o Difícil | Las preguntas que recibe y el tiempo por pregunta: 30, 20 o 15 segundos |
+| Dificultad de la CPU | Fácil, Media o Difícil | Qué tan seguido acierta la CPU: 50 %, 70 % o 90 % de las preguntas. Solo aparece si hay puestos de CPU |
+
+El botón **Iniciar** se habilita cuando los datos están completos; mientras no lo estén, un mensaje en rojo dice qué falta. Al terminar una partida, la pantalla final permite volver a esta pantalla para empezar otra.
+
+Las preguntas están en `src/main/resources/retos/preguntas.csv`, y agregar más no requiere programar: la [guía técnica](documentos/proyecto/guia_tecnica.md#retos-y-datos) explica el formato.
+
 ## Otros comandos
 
 | Comando | En IntelliJ IDEA | Qué hace |

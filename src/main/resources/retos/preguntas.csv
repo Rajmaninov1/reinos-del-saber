@@ -19,6 +19,16 @@ NUMEROS;FACIL;¿Cuánto es 10 × 6?;60;65;56;70
 NUMEROS;FACIL;¿Cuánto es 2 × 9?;18;23;14;28
 NUMEROS;FACIL;¿Cuánto es 5 × 7?;35;40;31;45
 NUMEROS;FACIL;¿Cuánto es 10 × 8?;80;85;76;90
+NUMEROS;FACIL;¿Cuánto es 12 + 6?;18;23;14;28
+NUMEROS;FACIL;¿Cuánto es 4 + 8?;12;17;8;22
+NUMEROS;FACIL;¿Cuánto es 7 + 8?;15;20;11;25
+NUMEROS;FACIL;¿Cuánto es 16 - 9?;7;12;3;17
+NUMEROS;FACIL;¿Cuánto es 19 - 6?;13;18;9;23
+NUMEROS;FACIL;¿Cuánto es 14 - 8?;6;11;2;16
+NUMEROS;FACIL;¿Cuánto es 2 × 8?;16;21;12;26
+NUMEROS;FACIL;¿Cuánto es 5 × 6?;30;35;26;40
+NUMEROS;FACIL;¿Cuánto es 10 × 7?;70;75;66;80
+NUMEROS;FACIL;¿Cuánto es 3 × 3?;9;14;5;19
 NUMEROS;MEDIO;¿Cuánto es 48 + 35?;83;73;85;93
 NUMEROS;MEDIO;¿Cuánto es 92 - 57?;35;45;33;25
 NUMEROS;MEDIO;¿Cuánto es 7 × 8?;56;54;48;64
@@ -39,6 +49,16 @@ NUMEROS;MEDIO;¿Cuánto es 3 × 8?;24;27;21;32
 NUMEROS;MEDIO;¿Cuánto es 4 × 7?;28;32;24;35
 NUMEROS;MEDIO;¿Cuánto es 9 × 7?;63;72;54;70
 NUMEROS;MEDIO;¿Cuánto es 8 × 8?;64;72;56;63
+NUMEROS;MEDIO;¿Cuánto es 57 + 28?;85;95;75;87
+NUMEROS;MEDIO;¿Cuánto es 46 + 27?;73;83;63;75
+NUMEROS;MEDIO;¿Cuánto es 84 - 39?;45;55;35;47
+NUMEROS;MEDIO;¿Cuánto es 75 - 48?;27;37;17;29
+NUMEROS;MEDIO;¿Cuánto es 96 - 58?;38;48;28;40
+NUMEROS;MEDIO;¿Cuánto es 6 × 7?;42;48;36;49
+NUMEROS;MEDIO;¿Cuánto es 8 × 9?;72;81;63;64
+NUMEROS;MEDIO;¿Cuánto es 3 × 9?;27;30;24;36
+NUMEROS;MEDIO;¿Cuánto es 6 × 6?;36;42;30;32
+NUMEROS;MEDIO;¿Cuánto es 4 × 8?;32;36;28;24
 NUMEROS;DIFICIL;¿Cuánto es 47 × 6?;282;242;272;292
 NUMEROS;DIFICIL;¿Cuánto es 386 + 457?;843;833;853;743
 NUMEROS;DIFICIL;¿Cuánto es 704 - 268?;436;446;536;426
@@ -59,6 +79,16 @@ NUMEROS;DIFICIL;¿Cuánto es 86 × 3?;258;248;268;358
 NUMEROS;DIFICIL;¿Cuánto es 57 × 9?;513;503;523;613
 NUMEROS;DIFICIL;¿Cuánto es 45 × 6?;270;260;280;370
 NUMEROS;DIFICIL;¿Cuánto es 92 × 7?;644;634;654;744
+NUMEROS;DIFICIL;¿Cuánto es 548 + 376?;924;914;934;1024
+NUMEROS;DIFICIL;¿Cuánto es 293 + 589?;882;872;892;982
+NUMEROS;DIFICIL;¿Cuánto es 821 - 476?;345;335;355;445
+NUMEROS;DIFICIL;¿Cuánto es 605 - 237?;368;358;378;468
+NUMEROS;DIFICIL;¿Cuánto es 1000 - 587?;413;403;423;513
+NUMEROS;DIFICIL;¿Cuánto es 67 × 8?;536;526;546;636
+NUMEROS;DIFICIL;¿Cuánto es 49 × 6?;294;284;304;394
+NUMEROS;DIFICIL;¿Cuánto es 83 × 7?;581;571;591;681
+NUMEROS;DIFICIL;¿Cuánto es 76 × 5?;380;370;390;480
+NUMEROS;DIFICIL;¿Cuánto es 39 × 9?;351;341;361;451
 IDIOMAS;FACIL;¿Cómo se dice “perro” en inglés?;dog;house;green;eat
 IDIOMAS;FACIL;¿Qué significa “cat” en español?;gato;mesa;azul;correr
 IDIOMAS;FACIL;¿Cómo se dice “agua” en inglés?;water;chair;happy;sleep
@@ -79,6 +109,16 @@ IDIOMAS;FACIL;¿Cómo se dice “mesa” en inglés?;table;sun;happy;drink
 IDIOMAS;FACIL;¿Qué significa “car” en español?;carro;manzana;feliz;nadar
 IDIOMAS;FACIL;¿Cómo se dice “verde” en inglés?;green;dog;bread;jump
 IDIOMAS;FACIL;¿Qué significa “eat” en español?;comer;libro;rojo;casa
+IDIOMAS;FACIL;¿Cómo se dice “padre” en inglés?;father;tree;blue;sing
+IDIOMAS;FACIL;¿Qué significa “bread” en español?;pan;río;amarillo;dormir
+IDIOMAS;FACIL;¿Cómo se dice “luna” en inglés?;moon;shoe;red;cook
+IDIOMAS;FACIL;¿Qué significa “small” en español?;pequeño;ventana;leche;correr
+IDIOMAS;FACIL;¿Cómo se dice “dos” en inglés?;two;bird;green;read
+IDIOMAS;FACIL;¿Qué significa “blue” en español?;azul;perro;pan;cantar
+IDIOMAS;FACIL;¿Cómo se dice “mano” en inglés?;hand;milk;happy;swim
+IDIOMAS;FACIL;¿Qué significa “run” en español?;correr;mesa;feliz;agua
+IDIOMAS;FACIL;¿Cómo se dice “flor” en inglés?;flower;chair;black;eat
+IDIOMAS;FACIL;¿Qué significa “cold” en español?;frío;libro;caballo;saltar
 IDIOMAS;MEDIO;¿Cómo se dice “ventana” en inglés?;window;door;wall;floor
 IDIOMAS;MEDIO;¿Qué significa “kitchen” en español?;cocina;sala;baño;habitación
 IDIOMAS;MEDIO;¿Cómo se dice “cumpleaños” en inglés?;birthday;holiday;weekend;wedding
@@ -99,6 +139,16 @@ IDIOMAS;MEDIO;¿Cómo se dice “ruidoso” en inglés?;noisy;quiet;busy;empty
 IDIOMAS;MEDIO;¿Qué significa “sheep” en español?;oveja;cabra;vaca;cerdo
 IDIOMAS;MEDIO;¿Cómo se dice “aeropuerto” en inglés?;airport;station;harbor;highway
 IDIOMAS;MEDIO;¿Qué significa “early” en español?;temprano;tarde;siempre;nunca
+IDIOMAS;MEDIO;¿Cómo se dice “tobillo” en inglés?;ankle;wrist;heel;knee
+IDIOMAS;MEDIO;¿Qué significa “cousin” en español?;primo;sobrino;tío;abuelo
+IDIOMAS;MEDIO;¿Cómo se dice “cebolla” en inglés?;onion;garlic;pepper;lettuce
+IDIOMAS;MEDIO;¿Qué significa “Wednesday” en español?;miércoles;lunes;viernes;domingo
+IDIOMAS;MEDIO;¿Cómo se dice “tenedor” en inglés?;fork;spoon;knife;cup
+IDIOMAS;MEDIO;¿Qué significa “scared” en español?;asustado;cansado;enojado;aburrido
+IDIOMAS;MEDIO;¿Cómo se dice “invierno” en inglés?;winter;summer;spring;autumn
+IDIOMAS;MEDIO;¿Qué significa “lawyer” en español?;abogado;médico;ingeniero;bombero
+IDIOMAS;MEDIO;¿Cómo se dice “escalera” en inglés?;stairs;ceiling;roof;hallway
+IDIOMAS;MEDIO;¿Qué significa “windy” en español?;ventoso;nublado;soleado;lluvioso
 IDIOMAS;DIFICIL;¿Cómo se dice “umbral” en inglés?;threshold;thrust;throne;thorough
 IDIOMAS;DIFICIL;¿Qué significa “thorough” en español?;minucioso;a través;aunque;pensamiento
 IDIOMAS;DIFICIL;¿Cómo se dice “desafiante” en inglés?;challenging;changing;charming;chasing
@@ -119,6 +169,16 @@ IDIOMAS;DIFICIL;¿Cómo se dice “desperdicio” en inglés?;waste;waist;wait;w
 IDIOMAS;DIFICIL;¿Qué significa “dwell” en español?;habitar;pozo;soñar;descender
 IDIOMAS;DIFICIL;¿Cómo se dice “quisquilloso” en inglés?;fussy;fuzzy;furry;funny
 IDIOMAS;DIFICIL;¿Qué significa “steep” en español?;empinado;dormir;oveja;paso
+IDIOMAS;DIFICIL;¿Cómo se dice “terco” en inglés?;stubborn;stubble;stumble;sturdy
+IDIOMAS;DIFICIL;¿Qué significa “sloppy” en español?;descuidado;resbaladizo;lento;inclinado
+IDIOMAS;DIFICIL;¿Cómo se dice “alardear” en inglés?;boast;boost;roast;coast
+IDIOMAS;DIFICIL;¿Qué significa “bleak” en español?;desolador;débil;sangrar;pico
+IDIOMAS;DIFICIL;¿Cómo se dice “juguetón” en inglés?;playful;plentiful;painful;plateful
+IDIOMAS;DIFICIL;¿Qué significa “hoarse” en español?;ronco;caballo;acaparar;áspero
+IDIOMAS;DIFICIL;¿Cómo se dice “estremecerse” en inglés?;shudder;shutter;shoulder;shredder
+IDIOMAS;DIFICIL;¿Qué significa “wander” en español?;deambular;preguntarse;menguar;anhelar
+IDIOMAS;DIFICIL;¿Cómo se dice “endeble” en inglés?;frail;flail;trail;fail
+IDIOMAS;DIFICIL;¿Qué significa “cunning” en español?;astuto;cocinar;encantador;cortante
 PALABRAS;FACIL;¿Cuál es un sinónimo de “feliz”?;alegre;triste;mesa;nube
 PALABRAS;FACIL;¿Cuál es un antónimo de “grande”?;pequeño;perro;azul;ventana
 PALABRAS;FACIL;¿Cuál es un sinónimo de “bonito”?;lindo;silla;correr;nube
@@ -139,6 +199,16 @@ PALABRAS;FACIL;¿Cuál es un sinónimo de “regalo”?;obsequio;montaña;dormir
 PALABRAS;FACIL;¿Cuál es un antónimo de “limpio”?;sucio;pájaro;reloj;bailar
 PALABRAS;FACIL;¿Cuál es un sinónimo de “caminar”?;andar;manzana;techo;negro
 PALABRAS;FACIL;¿Cuál es un antónimo de “mucho”?;poco;jardín;lápiz;nadar
+PALABRAS;FACIL;¿Cuál es un sinónimo de “carro”?;auto;flor;cantar;rojo
+PALABRAS;FACIL;¿Cuál es un antónimo de “entrar”?;salir;mesa;nube;verde
+PALABRAS;FACIL;¿Cuál es un sinónimo de “brincar”?;saltar;lápiz;sopa;azul
+PALABRAS;FACIL;¿Cuál es un antónimo de “bueno”?;malo;gato;río;saltar
+PALABRAS;FACIL;¿Cuál es un sinónimo de “rostro”?;cara;silla;correr;amarillo
+PALABRAS;FACIL;¿Cuál es un antónimo de “arriba”?;abajo;pan;camisa;leer
+PALABRAS;FACIL;¿Cuál es un sinónimo de “escuchar”?;oír;zapato;lago;blanco
+PALABRAS;FACIL;¿Cuál es un antónimo de “nuevo”?;viejo;pájaro;taza;nadar
+PALABRAS;FACIL;¿Cuál es un sinónimo de “alumno”?;estudiante;montaña;comer;gris
+PALABRAS;FACIL;¿Cuál es un antónimo de “cerca”?;lejos;flor;reloj;bailar
 PALABRAS;MEDIO;¿Cuál es un antónimo de “generoso”?;tacaño;amable;valiente;alegre
 PALABRAS;MEDIO;¿Cuál es un sinónimo de “rápido”?;veloz;lento;fuerte;tranquilo
 PALABRAS;MEDIO;¿Cuál es un antónimo de “valiente”?;cobarde;generoso;tranquilo;honesto
@@ -159,6 +229,16 @@ PALABRAS;MEDIO;¿Cuál es un sinónimo de “débil”?;frágil;fuerte;alto;ráp
 PALABRAS;MEDIO;¿Cuál es un antónimo de “ancho”?;estrecho;largo;amplio;grueso
 PALABRAS;MEDIO;¿Cuál es un sinónimo de “error”?;equivocación;acierto;premio;intento
 PALABRAS;MEDIO;¿Cuál es un antónimo de “orden”?;desorden;regla;limpieza;calma
+PALABRAS;MEDIO;¿Cuál es un sinónimo de “alegría”?;felicidad;tristeza;cansancio;enojo
+PALABRAS;MEDIO;¿Cuál es un antónimo de “recordar”?;olvidar;pensar;repetir;aprender
+PALABRAS;MEDIO;¿Cuál es un sinónimo de “ayudar”?;auxiliar;estorbar;mirar;callar
+PALABRAS;MEDIO;¿Cuál es un antónimo de “verdad”?;mentira;certeza;pregunta;respuesta
+PALABRAS;MEDIO;¿Cuál es un sinónimo de “famoso”?;célebre;desconocido;humilde;cansado
+PALABRAS;MEDIO;¿Cuál es un antónimo de “pesado”?;liviano;grueso;duro;lento
+PALABRAS;MEDIO;¿Cuál es un sinónimo de “enorme”?;gigantesco;diminuto;delgado;corto
+PALABRAS;MEDIO;¿Cuál es un antónimo de “temprano”?;tarde;pronto;antes;rápido
+PALABRAS;MEDIO;¿Cuál es un sinónimo de “tonto”?;bobo;sabio;listo;rápido
+PALABRAS;MEDIO;¿Cuál es un antónimo de “dulce”?;amargo;suave;rico;tierno
 PALABRAS;DIFICIL;¿Cuál es un sinónimo de “efímero”?;pasajero;eterno;efusivo;etéreo
 PALABRAS;DIFICIL;¿Cuál es un antónimo de “austero”?;ostentoso;sobrio;estricto;modesto
 PALABRAS;DIFICIL;¿Cuál es un sinónimo de “perspicaz”?;sagaz;persistente;perplejo;pertinente
@@ -179,3 +259,13 @@ PALABRAS;DIFICIL;¿Cuál es un sinónimo de “inefable”?;indescriptible;inefi
 PALABRAS;DIFICIL;¿Cuál es un antónimo de “altruista”?;egoísta;generoso;altivo;solidario
 PALABRAS;DIFICIL;¿Cuál es un sinónimo de “vehemente”?;apasionado;vehicular;venerable;indiferente
 PALABRAS;DIFICIL;¿Cuál es un antónimo de “nimio”?;trascendental;insignificante;mínimo;nítido
+PALABRAS;DIFICIL;¿Cuál es un sinónimo de “acérrimo”?;tenaz;ácido;acertado;tibio
+PALABRAS;DIFICIL;¿Cuál es un antónimo de “apático”?;entusiasta;indiferente;desganado;apacible
+PALABRAS;DIFICIL;¿Cuál es un sinónimo de “sempiterno”?;eterno;efímero;semejante;sereno
+PALABRAS;DIFICIL;¿Cuál es un antónimo de “taciturno”?;jovial;callado;sombrío;tácito
+PALABRAS;DIFICIL;¿Cuál es un sinónimo de “recóndito”?;oculto;redondo;recto;evidente
+PALABRAS;DIFICIL;¿Cuál es un antónimo de “magnánimo”?;mezquino;generoso;magnífico;noble
+PALABRAS;DIFICIL;¿Cuál es un sinónimo de “ínclito”?;ilustre;inclinado;incluido;anónimo
+PALABRAS;DIFICIL;¿Cuál es un antónimo de “sosegado”?;inquieto;tranquilo;sereno;soso
+PALABRAS;DIFICIL;¿Cuál es un sinónimo de “baladí”?;trivial;balanceado;valioso;baldío
+PALABRAS;DIFICIL;¿Cuál es un antónimo de “indolente”?;diligente;perezoso;insolente;indoloro
