@@ -28,7 +28,7 @@ import javafx.util.Duration;
 /**
  * Conecta la pantalla de partida con {@link Partida}. Es la única clase de la
  * interfaz que llama a los métodos que modifican la partida; después de cada
- * llamada ejecuta {@link #refrescar()}, que redibuja todo desde el modelo.
+ * llamada ejecuta {@link #refrescar()}, que redibuja desde el modelo.
  */
 public class PartidaController {
 
